@@ -1,9 +1,37 @@
 ## Script de instalación de acción personalizada en Thunar para entornos XFCE - Linux
+
 **¡Ahora podrás comprimir rápidamente en Linux Mint XCFE usando rar, zip o gz!**
 
 https://github.com/user-attachments/assets/f5f0d3c2-a12d-48f0-9139-7bc1071a219f
 
 Este programa automatiza y gestiona la instalación de una acción personalizada en Thunar para poder comprimir rápidamente archivos sin tener que buscar el comando correcto cada vez.
+
+---
+
+## Instalación
+- descomprimir o clonar el proyecto y entrar en la carpeta
+- ejecutar `bash instalar.sh`
+- responder las dos confirmaciones
+- cerrar y volver a abrir Thunar para que cargue el XML nuevo
+
+---
+
+## Requisitos
+
+- XFCE con Thunar 4.18 o superior, porque el submenú en acciones personalizadas no existe en versiones anteriores
+- `zip`, `gzip`, `tar` y `python3` para el funcionamiento base
+- `rar` si se quiere usar el formato .rar, ya que es propietario y no viene por defecto
+- `notify-send` para recibir el aviso de finalización con nombre y tamaño
+
+---
+
+## Uso
+
+- hacer click derecho sobre un archivo o una carpeta
+- elegir el submenú "Comprimir con"
+- seleccionar .zip, .rar o .gz
+
+---
 
 ## Funcionamiento interno de la acción personalizada
 La acción no comprime por sí sola: invoca al programa `thunar-comprimir.sh`, que recibe el formato elegido y la selección de Thunar mediante el parámetro `%F`, entra en la carpeta del primer elemento con `cd` y guarda los nombres de forma relativa para no arrastrar rutas absolutas dentro del archivo comprimido.
@@ -43,25 +71,7 @@ El instalador es idempotente: si el submenú ya existe en el XML, lo detecta y n
 
 Los `unique-id` de cada acción se generan con la fecha del momento de instalación y no vienen fijos en el repositorio, porque dos usuarios con el mismo identificador harían que Thunar confunda las entradas.
 
-## Requisitos
-
-- XFCE con Thunar 4.18 o superior, porque el submenú en acciones personalizadas no existe en versiones anteriores
-- `zip`, `gzip`, `tar` y `python3` para el funcionamiento base
-- `rar` si se quiere usar el formato .rar, ya que es propietario y no viene por defecto
-- `notify-send` para recibir el aviso de finalización con nombre y tamaño
-
-## Instalación
-
-- descomprimir o clonar el proyecto y entrar en la carpeta
-- ejecutar `bash instalar.sh`
-- responder las dos confirmaciones
-- cerrar y volver a abrir Thunar para que cargue el XML nuevo
-
-## Uso
-
-- hacer click derecho sobre un archivo o una carpeta
-- elegir el submenú "Comprimir con"
-- seleccionar .zip, .rar o .gz
+---
 
 ## Desinstalación
 
@@ -69,9 +79,10 @@ Los `unique-id` de cada acción se generan con la fecha del momento de instalaci
 - restaurar el respaldo `uca.xml.bak-AAAAMMDD-HHMMSS` sobre `~/.config/Thunar/uca.xml`, o quitar a mano las tres acciones con submenú "Comprimir con"
 - cerrar y reabrir Thunar
 
-## Nota sobre el término plugin
+---
 
-El mensaje del instalador dice "plugin" de forma coloquial, pero técnicamente no lo es: un plugin ThunarX es una librería `.so` compilada que se carga desde el directorio de extensiones del sistema, mientras que este proyecto declara entradas en `uca.xml` y son interpretadas por Thunar al iniciar la sesión.
+## Notas
+* El mensaje del instalador dice "plugin" de forma coloquial, pero técnicamente no lo es: un plugin ThunarX es una librería `.so` compilada que se carga desde el directorio de extensiones del sistema, mientras que este proyecto declara entradas en `uca.xml` y son interpretadas por Thunar al iniciar la sesión.
 
 ## Licencia
 
