@@ -1,14 +1,12 @@
 ## Script de instalación de acción personalizada en Thunar para entornos XFCE - Linux
-
-Este programa automatiza y gestiona la instalación de una acción personalizada en Thunar para poder comprimir rápidamente archivos sin tener que buscar el comando correcto cada vez.
-
-La acción no comprime por sí sola: invoca a `thunar-comprimir.sh`, que recibe el formato elegido y la selección de Thunar mediante el parámetro `%F`, entra en la carpeta del primer elemento con `cd` y guarda los nombres de forma relativa para no arrastrar rutas absolutas dentro del archivo comprimido.
-
+**¡Ahora podrás comprimir rápidamente en Linux Mint XCFE usando rar, zip o gz!**
 
 https://github.com/user-attachments/assets/f5f0d3c2-a12d-48f0-9139-7bc1071a219f
 
+Este programa automatiza y gestiona la instalación de una acción personalizada en Thunar para poder comprimir rápidamente archivos sin tener que buscar el comando correcto cada vez.
 
 ## Funcionamiento interno de la acción personalizada
+La acción no comprime por sí sola: invoca al programa `thunar-comprimir.sh`, que recibe el formato elegido y la selección de Thunar mediante el parámetro `%F`, entra en la carpeta del primer elemento con `cd` y guarda los nombres de forma relativa para no arrastrar rutas absolutas dentro del archivo comprimido.
 
 Por debajo ejecuta los siguientes comandos:
 
